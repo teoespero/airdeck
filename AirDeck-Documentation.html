@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>AirDeck Wi-Fi Finder</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  :root {
+    color-scheme: light;
+    --ink: #172536;
+    --muted: #475a6d;
+    --paper: #fff;
+    --canvas: #edf3f6;
+    --line: #d8e3e9;
+    --accent: #136b74;
+    --link: #085965;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--canvas); }
+  body {
+    margin: clamp(.5rem, 3vw, 2rem) auto;
+    max-width: 67rem;
+    width: calc(100% - clamp(1rem, 6vw, 4rem));
+    padding: clamp(1rem, 5vw, 4rem);
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.65 system-ui, -apple-system, sans-serif;
+    border-radius: .85rem;
+    box-shadow: 0 6px 36px #25465816;
+    overflow-wrap: anywhere;
+  }
+  header, nav { margin-bottom: 2rem; }
+  header { border-top: .4rem solid var(--accent); padding-top: 1rem; }
+  h1, h2, h3 { line-height: 1.2; }
+  h1 { margin: .35rem 0 .7rem; font-size: clamp(2rem, 5vw, 3.1rem); letter-spacing: -.04em; }
+  h2 { margin-top: 2.5rem; border-bottom: 1px solid var(--line); padding-bottom: .45rem; }
+  h3 { margin-top: 1.75rem; color: var(--accent); }
+  a { color: var(--link); text-underline-offset: .16em; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  nav {
+    border: 1px solid var(--line);
+    border-radius: .55rem;
+    background: #f4f9fa;
+    padding: .8rem 1.1rem;
+  }
+  nav > ul { margin: 0; padding-left: 1.3rem; columns: 2; }
+  nav li { margin-block: .15rem; break-inside: avoid; }
+  blockquote {
+    margin: 1.25rem 0;
+    border-left: .3rem solid var(--accent);
+    border-radius: .25rem;
+    background: #eef8f8;
+    padding: .2rem 1rem;
+  }
+  code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  :not(pre) > code { background: #eaf1f4; padding: .1em .28em; border-radius: .25em; }
+  pre {
+    background: #122534;
+    color: #eef7fa;
+    padding: 1rem 1.1rem;
+    border-radius: .55rem;
+    overflow: auto;
+    line-height: 1.55;
+  }
+  table { border-collapse: collapse; width: 100%; font-size: .94rem; }
+  th, td { padding: .65rem .75rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  th { background: #e8f3f5; color: #143d46; }
+  tbody tr:nth-child(even) { background: #f7fafb; }
+  @media (max-width: 42rem) {
+    nav > ul { columns: 1; }
+    table { display: block; overflow-x: auto; }
+    th, td { padding: .5rem; }
+  }
+  @media print {
+    html, body { background: #fff; width: auto; margin: 0; padding: 0; box-shadow: none; }
+    pre { color: #111; background: #f3f3f3; white-space: pre-wrap; }
+    h2, h3 { break-after: avoid; }
+  }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">AirDeck Wi-Fi Finder</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#getting-started" id="toc-getting-started">Getting
+started</a></li>
+<li><a href="#reading-the-dashboard"
+id="toc-reading-the-dashboard">Reading the dashboard</a></li>
+<li><a href="#how-the-script-works" id="toc-how-the-script-works">How
+the script works</a></li>
+<li><a href="#dependencies" id="toc-dependencies">Dependencies</a></li>
+<li><a href="#legal-and-authorized-use"
+id="toc-legal-and-authorized-use">Legal and authorized use</a></li>
+<li><a href="#how-airdeck-evolved" id="toc-how-airdeck-evolved">How
+AirDeck evolved</a></li>
+</ul>
+</nav>
+<p><strong>Release 1.9.0 · December 4, 2026 · Author Teo
+Espero</strong></p>
+<p>AirDeck is a Bash dashboard for finding and joining Wi-Fi networks on
+Linux. It uses NetworkManager for the actual scan and connection. The
+terminal dashboard brings the scan results, selected network, internet
+speed test, and active Wi-Fi monitor together in one screen.</p>
+<blockquote>
+<p><strong>Educational purposes only.</strong> AirDeck is provided for
+learning about Bash, Linux networking, and terminal interfaces. Use it
+on networks you own or have permission to use. The legal information
+below is general information and does not constitute legal advice.</p>
+</blockquote>
+<h2 id="getting-started">Getting started</h2>
+<p>Open a terminal inside a desktop session and run the script from the
+folder where you saved it.</p>
+<pre class="bash"><code>bash wifi-finder.sh</code></pre>
+<p>To select a specific adapter, use its interface name. The example
+below uses <code>wlan0</code>, and many Linux systems use a different
+name.</p>
+<pre class="bash"><code>bash wifi-finder.sh wlan0
+bash wifi-finder.sh --help</code></pre>
+<p>AirDeck requires a managed Wi-Fi interface with Wi-Fi enabled. On
+Ubuntu or Debian, it checks for missing commands, updates the package
+index when it needs to install packages, and installs the corresponding
+packages. The script uses <code>sudo</code> for those package operations
+when needed. If packages are missing, the first run needs a working
+internet connection to fetch them.</p>
+<p>If Wi-Fi is already connected at launch, AirDeck offers to forget
+that active profile. <strong>No</strong> is the default. Choose
+<strong>Yes</strong> to remove the profile and disconnect from it. Once
+the dashboard opens, use the Saved column to find a
+<strong>Known</strong> network and press <strong>Enter</strong> on its
+row to connect.</p>
+<h2 id="reading-the-dashboard">Reading the dashboard</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Panel</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nearby Networks</td>
+<td>Network name (SSID), saved status, signal percentage, channel,
+security, and number of access points in the group. A wide terminal can
+also fit band and advertised rate in the grid. The footer shows the
+selected row and total, such as <strong>3/18</strong>. A scrollbar
+appears when the list overflows.</td>
+</tr>
+<tr class="even">
+<td>Selected Network</td>
+<td>Details for the highlighted access point, including its BSSID,
+security, frequency, band, and advertised rate, space permitting. Use
+the grid or this panel to connect.</td>
+</tr>
+<tr class="odd">
+<td>Internet Speed Test</td>
+<td>Ping, download, and upload results from Speedtest.net via
+<code>speedtest-cli</code>. The moving bar shows activity and elapsed
+time while the test runs.</td>
+</tr>
+<tr class="even">
+<td>Live Wi-Fi Monitor</td>
+<td>The connected network, signal meter, and channel. A wide layout also
+shows the active BSSID, IPv4 address, and advertised rate.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Known</strong> means AirDeck found a saved profile with the
+same network name and a compatible security type, or the row is
+currently connected. <strong>New</strong> means no matching profile was
+found. A brand name in the SSID is a label chosen by the network
+operator. AirDeck does not use it to verify who owns the network or who
+supplies its internet service.</p>
+<p>The network rows use the terminal palette. Open is yellow, WEP red,
+WPA magenta, WPA2 cyan, WPA3 green, and Enterprise or OWE blue. The
+security name is also shown in text. If a row advertises both WPA2 and
+WPA3, the grid uses the WPA3 color.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Tab</strong> / <strong>Shift+Tab</strong></td>
+<td>Move forward or backward between the four panels.</td>
+</tr>
+<tr class="even">
+<td><strong>↑ / ↓</strong></td>
+<td>Move one row with Nearby Networks focused.</td>
+</tr>
+<tr class="odd">
+<td><strong>Page Up / Page Down</strong></td>
+<td>Move one visible list page.</td>
+</tr>
+<tr class="even">
+<td><strong>Home / End</strong></td>
+<td>Jump to the first or last network.</td>
+</tr>
+<tr class="odd">
+<td><strong>Enter</strong></td>
+<td>Connect to the highlighted row from Nearby Networks. In the other
+panels, Enter acts on the focused panel.</td>
+</tr>
+<tr class="even">
+<td><strong>C</strong> / <strong>G</strong></td>
+<td>Connect to the selected network or choose a saved profile to
+forget.</td>
+</tr>
+<tr class="odd">
+<td><strong>R</strong> / <strong>F</strong> / <strong>S</strong></td>
+<td>Rescan, toggle the open-network filter, or switch between signal and
+name sorting.</td>
+</tr>
+<tr class="even">
+<td><strong>T</strong> / <strong>P</strong></td>
+<td>Run the speed test or open the browser sign-in page.</td>
+</tr>
+<tr class="odd">
+<td><strong>Q</strong></td>
+<td>Restore the terminal settings, clear the visible screen, and print a
+goodbye message.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-the-script-works">How the script works</h2>
+<p>These excerpts come from <code>wifi-finder.sh</code> 1.9.0. Each
+excerpt depends on functions and variables from the full script.</p>
+<h3 id="scanning-and-grouping-access-points">Scanning and grouping
+access points</h3>
+<pre class="bash"><code>    nmcli --wait 15 --terse --escape no --fields &quot;$scan_fields&quot; device wifi list \
+        ifname &quot;$adapter&quot; --rescan &quot;$refresh&quot; &gt; &quot;$scan_dir/list&quot; 2&gt;&amp;1 &lt;/dev/null &amp;
+    scan_pid=$!</code></pre>
+<p>The trailing <code>&amp;</code> starts the scan in the background.
+AirDeck polls for the result and rebuilds the sorted list when new scan
+data arrives. Moving the highlight reuses that list, so a keypress does
+not trigger another scan or sort.</p>
+<p>An SSID is the network name you see. A BSSID identifies an individual
+access point. Several BSSIDs can broadcast the same SSID, so AirDeck
+groups entries by <strong>exact SSID and security</strong>. It keeps the
+active access point when one is connected, otherwise it uses the
+strongest reported signal in the group. The <strong>APs</strong> column
+counts the members of that group. Channel, frequency, rate, and signal
+describe the representative access point. <a
+href="https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nmcli.html">NetworkManager
+command reference</a></p>
+<h3 id="matching-and-reusing-a-saved-network">Matching and reusing a
+saved network</h3>
+<pre class="bash"><code>    find_saved_network &quot;${raw_names[$bssid]}&quot; &quot;$security&quot;
+    if [[ -n $native_uuid ]] &amp;&amp; nmcli --wait 8 connection up uuid &quot;$native_uuid&quot; \
+        ifname &quot;$adapter&quot; ap &quot;$bssid&quot; &gt;/dev/null 2&gt;&amp;1; then
+        :
+    # Additional connection paths follow in the full script.
+    fi</code></pre>
+<p>A saved profile lookup reads the SSID and key-management settings,
+then indexes them by exact network name and authentication type. That
+keeps an open network and a WPA2 network with the same name separate.
+AirDeck first tries to activate a matching system profile by UUID. For
+its own WPA-Personal profiles it can retrieve the password from the
+desktop keyring. <a
+href="https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nm-settings-nmcli.html">NetworkManager
+settings reference</a></p>
+<h3 id="providing-a-wpa-password">Providing a WPA password</h3>
+<pre class="bash"><code>activate_personal() {
+    # A pipe supplies nmcli&#39;s password file. No temporary plaintext file or
+    # password in a process argument is needed.
+    printf &#39;802-11-wireless-security.psk:%s\n&#39; &quot;$3&quot; |
+        nmcli --wait 30 connection up uuid &quot;$1&quot; ifname &quot;$adapter&quot; ap &quot;$2&quot; \
+            passwd-file /dev/stdin &gt;/dev/null 2&gt;&amp;1
+}</code></pre>
+<p>When AirDeck needs a WPA-Personal password, it shows a masked box in
+the dashboard. Its NetworkManager profile uses <code>psk-flags 2</code>,
+which tells NetworkManager to treat the secret as unsaved. The password
+is supplied to <code>nmcli</code> through a pipe. After a successful
+connection, AirDeck passes it to <code>secret-tool</code> on standard
+input and stores it in the desktop keyring under the profile UUID. The
+keyring manages storage, encryption, and unlocking. Availability and
+protection depend on the desktop keyring setup. Forgetting the profile
+also attempts to clear the matching AirDeck keyring entry. <a
+href="https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nm-settings-nmcli.html">NetworkManager
+secret flags</a> · <a
+href="https://manpages.ubuntu.com/manpages/noble/man1/secret-tool.1.html">secret-tool
+manual</a></p>
+<h3 id="browser-sign-in-and-vpn-selection">Browser sign-in and VPN
+selection</h3>
+<pre class="bash"><code>    portal_pending=no
+    if [[ $overall == portal || $per_device =~ (^|[[:space:]])2([[:space:]]|$) ]]; then
+        portal_pending=yes
+        open_portal
+    else
+        status=&quot;Wi-Fi connected. System internet check: $overall.&quot;
+    fi
+}</code></pre>
+<p>A captive portal is the landing page a venue uses for guest sign-in
+or terms. AirDeck checks the system and Wi-Fi interface connectivity
+state, then opens the default browser when it detects a portal. You
+complete sign-in on the venue's page. Press <strong>P</strong> to open
+the browser for portal discovery manually. If NetworkManager does not
+report the portal or report when it clears, automatic detection or
+follow-up can be delayed. <a
+href="https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/NetworkManager.conf.html">NetworkManager
+connectivity settings</a></p>
+<p>When connecting, you can select a VPN or WireGuard profile already
+configured in NetworkManager. AirDeck waits for a detected portal to
+clear before activating the selected VPN. The VPN profile and the
+system's routes govern what traffic travels through the tunnel. AirDeck
+does not provision a VPN account or enforce a kill switch.</p>
+<h3 id="speed-test-live-signal-and-rendering">Speed test, live signal,
+and rendering</h3>
+<pre class="bash"><code>    local -a source=(--source &quot;$live_ip&quot;)
+    if [[ $vpn_started == yes ]]; then source=(); fi
+    timeout -k 2 75 speedtest-cli --simple --secure &quot;${source[@]}&quot; \
+        &gt;&quot;$test_dir/result&quot; 2&gt;&amp;1 &lt;/dev/null &amp;
+    test_pid=$!</code></pre>
+<p>The speed test measures connectivity to a remote test server. It
+starts after connecting through AirDeck when its prerequisites are met,
+or on demand with <strong>T</strong>. The test needs a Wi-Fi IPv4
+address in this release. Without a selected VPN, AirDeck supplies that
+address as the test source. With the selected VPN up, it uses normal
+system routing, so results reflect the route chosen by the system. The
+timeout limits how long the test can run. <code>speedtest-cli</code>
+reports its measurements after completion, so AirDeck shows activity
+rather than a guessed completion percentage. The advertised rate in the
+scan is an access-point capability figure and can differ substantially
+from measured internet throughput. <a
+href="https://github.com/sivel/speedtest-cli">speedtest-cli
+project</a></p>
+<pre class="bash"><code>        if [[ $line != &quot;${previous_frame[i]-}&quot; ]]; then
+            printf -v frame_out &#39;%s\e[%d;1H%s\e[K&#39; &quot;$frame_out&quot; &quot;$((i + 1))&quot; &quot;$line&quot;
+        fi</code></pre>
+<p>The live monitor polls NetworkManager about every three seconds for
+the active AP and IP address. Its signal bar represents NetworkManager's
+reported <strong>0–100%</strong> signal value, rather than a transfer
+rate. The renderer builds a frame in memory, compares it with the
+previous one, and writes the changed rows. It reads live terminal
+dimensions to switch between side-by-side and stacked layouts. The
+network viewport keeps the selection in view while the other panels stay
+in place.</p>
+<h2 id="dependencies">Dependencies</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Ubuntu/Debian package</th>
+<th>What AirDeck uses it for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://www.gnu.org/software/bash/">GNU Bash</a> 4 or
+newer</td>
+<td><code>bash</code></td>
+<td>Runs the script, arrays, background jobs, and key handling. Bash
+must be available before startup.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nmcli.html">NetworkManager
+and nmcli</a></td>
+<td><code>network-manager</code></td>
+<td>Scans, reads profiles, activates Wi-Fi and VPNs, and checks
+connectivity. The service must be running and managing the adapter.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://invisible-island.net/ncurses/man/tput.1.html">ncurses
+tput</a></td>
+<td><code>ncurses-bin</code></td>
+<td>Terminal capabilities, color, cursor controls, and alternate-screen
+handling.</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.gnu.org/software/coreutils/manual/">GNU
+Coreutils</a></td>
+<td><code>coreutils</code></td>
+<td>Supplies <code>timeout</code>, <code>sort</code>, <code>stty</code>,
+<code>mktemp</code>, <code>rm</code>, <code>rmdir</code>, and
+<code>id</code>.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://portland.freedesktop.org/doc/xdg-open.html">xdg-open</a></td>
+<td><code>xdg-utils</code></td>
+<td>Opens the sign-in page in the desktop's default browser.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://github.com/sivel/speedtest-cli">speedtest-cli</a></td>
+<td><code>speedtest-cli</code></td>
+<td>Runs the internet speed test. The upstream repository is archived,
+so compatibility may depend on the packaged version and the
+service.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://manpages.ubuntu.com/manpages/noble/man1/secret-tool.1.html">libsecret
+secret-tool</a></td>
+<td><code>libsecret-tools</code></td>
+<td>Looks up, stores, and clears AirDeck Wi-Fi passwords.</td>
+</tr>
+<tr class="even">
+<td><a href="https://wiki.gnome.org/Projects/GnomeKeyring">GNOME
+Keyring</a> or another compatible Secret Service</td>
+<td><code>gnome-keyring</code> when needed</td>
+<td>Provides the desktop keyring behind <code>secret-tool</code>. A
+compatible, accessible keyring is needed to remember passwords.</td>
+</tr>
+<tr class="odd">
+<td><a
+href="https://www.freedesktop.org/software/systemd/man/latest/busctl.html">systemd
+busctl</a></td>
+<td><code>systemd</code></td>
+<td>Optional helper for checking the desktop Secret Service and reading
+the NetworkManager connectivity-check URL.</td>
+</tr>
+<tr class="even">
+<td><a
+href="https://manpages.debian.org/stable/apt/apt-get.8.en.html">APT</a>
+and <a href="https://www.sudo.ws/docs/man/sudo.man/">sudo</a></td>
+<td><code>apt</code> and <code>sudo</code></td>
+<td>Install missing packages on supported distributions.
+<code>sudo</code> is used for package installation when the invoking
+user is not root.</td>
+</tr>
+</tbody>
+</table>
+<p>The password, VPN, and confirmation boxes are drawn by AirDeck in the
+terminal. They do not need the separate <code>dialog</code> command.</p>
+<h2 id="legal-and-authorized-use">Legal and authorized use</h2>
+<p>AirDeck runs ordinary Wi-Fi discovery and connection commands. It
+displays access-point information available through NetworkManager,
+submits credentials you provide or already saved, and leaves portal
+sign-in to your browser. It does not crack passwords, bypass a portal,
+or capture other users' traffic.</p>
+<p>Use it on your own network, on a guest network offered to you, or on
+a network whose operator has given you permission. An
+<strong>Open</strong> label describes the Wi-Fi security setting. It
+does not tell you whether the operator permits you to use the network.
+At a venue, follow the posted terms, including any limits on VPN use or
+high-volume speed tests.</p>
+<p>In the United States, <strong>18 U.S.C. § 1030</strong> covers
+specified acts involving unauthorized computer access. In California,
+<strong>Penal Code § 502(c)(7)</strong> addresses knowingly accessing a
+computer, system, or network without permission. Whether a particular
+use violates either law depends on the facts and applicable law. <a
+href="https://www.govinfo.gov/content/pkg/USCODE-2024-title18/html/USCODE-2024-title18-partI-chap47-sec1030.htm">Federal
+statute</a> · <a
+href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PEN&amp;sectionNum=502.">California
+statute</a> · <a
+href="https://law.justia.com/codes/california/code-pen/part-1/title-13/chapter-5/section-502/">California
+text mirror</a></p>
+<h2 id="how-airdeck-evolved">How AirDeck evolved</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Release</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1.0–1.2</td>
+<td>Started as a scanner and connection menu. It gained the AirDeck
+name, terminal panels, grouped access points, and color.</td>
+</tr>
+<tr class="even">
+<td>1.3–1.5</td>
+<td>Added radio details, live Wi-Fi monitoring, speed tests, terminal
+resizing, and Tab navigation.</td>
+</tr>
+<tr class="odd">
+<td>1.6–1.7</td>
+<td>Added package checks and installation, keyring-backed passwords,
+Forget, optional VPN selection, and dialogs that match the
+dashboard.</td>
+</tr>
+<tr class="even">
+<td>1.8–1.9</td>
+<td>Moved rescans to the background, added the network scrollbar and
+position footer, and made saved networks identifiable and connectable
+from the grid.</td>
+</tr>
+</tbody>
+</table>
+<p>Simulated terminal tests exercised scrolling, delayed scans, masked
+input, keyring reuse, captive-portal sequencing, and saved-profile
+connections. Results on a real laptop depend on the adapter, desktop
+keyring, NetworkManager configuration, and network.</p>
+</body>
+</html>
